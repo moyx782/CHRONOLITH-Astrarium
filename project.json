@@ -1,0 +1,429 @@
+{
+	"contentrating" : "Everyone",
+	"description" : "A study of the light around an invisible star. Real-time Schwarzschild ray paths, a copper plasma disk, an engraved armillary and an astronomical timepiece. Interactive WebGL2, stereo system audio, media session artwork and optional RGB hardware sync. Entirely offline.",
+	"file" : "index.html",
+	"general" : 
+	{
+		"localization" : 
+		{
+			"en-us" : 
+			{
+				"ui_audio_reactive" : "Audio Reactivity & Visualizer",
+				"ui_audio_sensitivity" : "Audio Sensitivity",
+				"ui_blackhole_lensing" : "Gravitational deflection",
+				"ui_bloom_strength" : "HDR Bloom Intensity",
+				"ui_camera_parallax" : "Mouse Camera Parallax",
+				"ui_clock_24h" : "24-Hour Time Format",
+				"ui_custom_bg_image" : "Custom Backdrop Starfield Image",
+				"ui_custom_motto" : "Inscription / Custom Title",
+				"ui_nebula_density" : "Deep-field haze",
+				"ui_orbit_speed" : "Orbital & Monolith Speed",
+				"ui_particle_density" : "Orbital Star Dust Density",
+				"ui_primary_color" : "Primary Accretion Color",
+				"ui_quality_auto" : "Adaptive quality",
+				"ui_quality_eco" : "Low power",
+				"ui_quality_fixed" : "Manual resolution",
+				"ui_quality_mode" : "Rendering mode",
+				"ui_quality_plate" : "Compatibility plate (2D)",
+				"ui_render_scale" : "Internal Render Scale",
+				"ui_rgb_led" : "RGB Hardware Sync (iCUE / Chroma)",
+				"ui_secondary_color" : "Secondary Nebula Color",
+				"ui_show_clock" : "Astronomical Clock & Telemetry",
+				"ui_show_instrument" : "Armillary, obsidian and rulers",
+				"ui_show_media" : "Media Now-Playing HUD",
+				"ui_sync_media_color" : "Tint the scene from album artwork",
+				"ui_theme_aether" : "Aether · Cyan & Violet",
+				"ui_theme_crimson" : "Crimson · Iron & Amber",
+				"ui_theme_custom" : "Custom Color Palette",
+				"ui_theme_jade" : "Jade · Aurora & Cerulean",
+				"ui_theme_preset" : "Accretion palette",
+				"ui_theme_solaris" : "Solaris · Copper & Sapphire",
+				"ui_vis_equatorial" : "Equatorial arcs",
+				"ui_vis_horizon" : "Symmetric Horizon Spectrum",
+				"ui_vis_minimal" : "Core response only",
+				"ui_visualizer_style" : "Audio Visualizer Geometry"
+			},
+			"ja-jp" : 
+			{
+				"ui_audio_reactive" : "オーディオ連動＆ビジュアライザー",
+				"ui_audio_sensitivity" : "オーディオ感度",
+				"ui_blackhole_lensing" : "重力による光の曲がり",
+				"ui_bloom_strength" : "HDR ブルーム強度",
+				"ui_camera_parallax" : "マウス視差効果の強度",
+				"ui_clock_24h" : "24時間表記",
+				"ui_custom_bg_image" : "カスタム背景画像",
+				"ui_custom_motto" : "カスタム刻印タイトル",
+				"ui_nebula_density" : "星雲の濃度",
+				"ui_orbit_speed" : "軌道およびモノリス回転速度",
+				"ui_particle_density" : "星屑パーティクル密度",
+				"ui_primary_color" : "メイン降着円盤カラー",
+				"ui_quality_auto" : "画質を自動調整",
+				"ui_quality_eco" : "省電力",
+				"ui_quality_fixed" : "解像度を手動調整",
+				"ui_quality_mode" : "レンダリングモード",
+				"ui_quality_plate" : "互換プレート（2D）",
+				"ui_render_scale" : "内部レンダリング解像度",
+				"ui_rgb_led" : "RGB デバイス同期 (iCUE / Chroma)",
+				"ui_secondary_color" : "サブ星雲カラー",
+				"ui_show_clock" : "天文時計＆テレメトリー表示",
+				"ui_show_instrument" : "渾天儀・黒曜石・目盛りを表示",
+				"ui_show_media" : "メディア再生情報 HUD",
+				"ui_sync_media_color" : "ジャケットの色をシーンに反映",
+				"ui_theme_aether" : "Aether · シアンとすみれ",
+				"ui_theme_crimson" : "Crimson · 紅鉄と琥珀",
+				"ui_theme_custom" : "カスタムカラーパレット",
+				"ui_theme_jade" : "Jade · 翡翠のオーロラ",
+				"ui_theme_preset" : "降着円盤の配色",
+				"ui_theme_solaris" : "Solaris · 銅金とサファイア",
+				"ui_vis_equatorial" : "赤道弧スペクトル",
+				"ui_vis_horizon" : "シンメトリー地平線スペクトラム",
+				"ui_vis_minimal" : "コアの連動のみ",
+				"ui_visualizer_style" : "ビジュアライザー形状"
+			},
+			"zh-chs" : 
+			{
+				"ui_audio_reactive" : "系统音频律动与频谱",
+				"ui_audio_sensitivity" : "音频响应灵敏度",
+				"ui_blackhole_lensing" : "引力弯折强度",
+				"ui_bloom_strength" : "HDR 辉光溢出强度",
+				"ui_camera_parallax" : "鼠标景深视差强度",
+				"ui_clock_24h" : "24 小时制时间格式",
+				"ui_custom_bg_image" : "自定义深空背景贴图",
+				"ui_custom_motto" : "星盘铭文 / 自定义标语",
+				"ui_nebula_density" : "深空云气密度",
+				"ui_orbit_speed" : "星轨与方尖碑运转速度",
+				"ui_particle_density" : "星尘粒子密度",
+				"ui_primary_color" : "主吸积盘与浑仪色彩",
+				"ui_quality_auto" : "自适应画质",
+				"ui_quality_eco" : "低功耗",
+				"ui_quality_fixed" : "手动分辨率",
+				"ui_quality_mode" : "渲染模式",
+				"ui_quality_plate" : "兼容底片（2D）",
+				"ui_render_scale" : "内部渲染分辨率缩放",
+				"ui_rgb_led" : "RGB 外设硬件神光同步 (iCUE / 雷蛇)",
+				"ui_secondary_color" : "次级星云与辉光色彩",
+				"ui_show_clock" : "显示天文时钟与星历遥测",
+				"ui_show_instrument" : "显示浑仪、碑体与刻度",
+				"ui_show_media" : "显示全局媒体播放卡片",
+				"ui_sync_media_color" : "用专辑封面给场景着色",
+				"ui_theme_aether" : "Aether · 以太苍青",
+				"ui_theme_crimson" : "Crimson · 绯红日冕",
+				"ui_theme_custom" : "自定义双色调色板",
+				"ui_theme_jade" : "Jade · 玄曜翠玉",
+				"ui_theme_preset" : "吸积盘调色",
+				"ui_theme_solaris" : "Solaris · 日曜鎏金",
+				"ui_vis_equatorial" : "赤道弧形频谱",
+				"ui_vis_horizon" : "对称地平线镜像频谱",
+				"ui_vis_minimal" : "仅核心响应",
+				"ui_visualizer_style" : "频谱几何形态"
+			}
+		},
+		"properties" : 
+		{
+			"audioreactive" : 
+			{
+				"index" : 11,
+				"order" : 111,
+				"text" : "ui_audio_reactive",
+				"type" : "bool",
+				"value" : true
+			},
+			"audiosensitivity" : 
+			{
+				"condition" : "audioreactive.value == true",
+				"fraction" : true,
+				"index" : 12,
+				"max" : 3,
+				"min" : 0.1,
+				"order" : 112,
+				"precision" : 2,
+				"step" : 0.05,
+				"text" : "ui_audio_sensitivity",
+				"type" : "slider",
+				"value" : 1.25
+			},
+			"bloomstrength" : 
+			{
+				"condition" : "qualitymode.value != 'plate'",
+				"fraction" : true,
+				"index" : 5,
+				"max" : 2.5,
+				"min" : 0,
+				"order" : 105,
+				"precision" : 2,
+				"step" : 0.05,
+				"text" : "ui_bloom_strength",
+				"type" : "slider",
+				"value" : 0.85
+			},
+			"cameraparallax" : 
+			{
+				"fraction" : true,
+				"index" : 6,
+				"max" : 2,
+				"min" : 0,
+				"order" : 106,
+				"precision" : 2,
+				"step" : 0.05,
+				"text" : "ui_camera_parallax",
+				"type" : "slider",
+				"value" : 0.8
+			},
+			"clock24h" : 
+			{
+				"condition" : "showclock.value == true",
+				"index" : 16,
+				"order" : 116,
+				"text" : "ui_clock_24h",
+				"type" : "bool",
+				"value" : true
+			},
+			"custombgimage" : 
+			{
+				"fileType" : "image",
+				"index" : 20,
+				"order" : 120,
+				"text" : "ui_custom_bg_image",
+				"type" : "file",
+				"value" : ""
+			},
+			"custommotto" : 
+			{
+				"condition" : "showclock.value == true",
+				"index" : 17,
+				"order" : 117,
+				"text" : "ui_custom_motto",
+				"type" : "textinput",
+				"value" : "Chronolith"
+			},
+			"instrument" : 
+			{
+				"index" : 14,
+				"order" : 114,
+				"text" : "ui_show_instrument",
+				"type" : "bool",
+				"value" : true
+			},
+			"lensing" : 
+			{
+				"condition" : "qualitymode.value != 'plate'",
+				"fraction" : true,
+				"index" : 8,
+				"max" : 2,
+				"min" : 0,
+				"order" : 108,
+				"precision" : 2,
+				"step" : 0.05,
+				"text" : "ui_blackhole_lensing",
+				"type" : "slider",
+				"value" : 1
+			},
+			"nebuladensity" : 
+			{
+				"condition" : "qualitymode.value != 'plate'",
+				"fraction" : true,
+				"index" : 9,
+				"max" : 2,
+				"min" : 0,
+				"order" : 109,
+				"precision" : 2,
+				"step" : 0.05,
+				"text" : "ui_nebula_density",
+				"type" : "slider",
+				"value" : 1
+			},
+			"orbitspeed" : 
+			{
+				"fraction" : true,
+				"index" : 7,
+				"max" : 3,
+				"min" : 0,
+				"order" : 107,
+				"precision" : 2,
+				"step" : 0.05,
+				"text" : "ui_orbit_speed",
+				"type" : "slider",
+				"value" : 1
+			},
+			"particledensity" : 
+			{
+				"condition" : "qualitymode.value != 'plate'",
+				"fraction" : true,
+				"index" : 10,
+				"max" : 1.5,
+				"min" : 0,
+				"order" : 110,
+				"precision" : 2,
+				"step" : 0.05,
+				"text" : "ui_particle_density",
+				"type" : "slider",
+				"value" : 0.6
+			},
+			"primarycolor" : 
+			{
+				"condition" : "themepreset.value == 'custom'",
+				"index" : 1,
+				"order" : 101,
+				"text" : "ui_primary_color",
+				"type" : "color",
+				"value" : "0.95 0.68 0.28"
+			},
+			"qualitymode" : 
+			{
+				"index" : 3,
+				"options" : 
+				[
+					{
+						"label" : "ui_quality_auto",
+						"value" : "auto"
+					},
+					{
+						"label" : "ui_quality_fixed",
+						"value" : "fixed"
+					},
+					{
+						"label" : "ui_quality_eco",
+						"value" : "eco"
+					},
+					{
+						"label" : "ui_quality_plate",
+						"value" : "plate"
+					}
+				],
+				"order" : 103,
+				"text" : "ui_quality_mode",
+				"type" : "combo",
+				"value" : "auto"
+			},
+			"renderscale" : 
+			{
+				"condition" : "qualitymode.value == 'fixed'",
+				"fraction" : true,
+				"index" : 4,
+				"max" : 1.25,
+				"min" : 0.35,
+				"order" : 104,
+				"precision" : 2,
+				"step" : 0.05,
+				"text" : "ui_render_scale",
+				"type" : "slider",
+				"value" : 1
+			},
+			"rgbled" : 
+			{
+				"index" : 21,
+				"order" : 121,
+				"text" : "ui_rgb_led",
+				"type" : "bool",
+				"value" : true
+			},
+			"schemecolor" : 
+			{
+				"order" : 0,
+				"text" : "ui_browse_properties_scheme_color",
+				"type" : "color",
+				"value" : "0.84 0.66 0.35"
+			},
+			"secondarycolor" : 
+			{
+				"condition" : "themepreset.value == 'custom'",
+				"index" : 2,
+				"order" : 102,
+				"text" : "ui_secondary_color",
+				"type" : "color",
+				"value" : "0.22 0.56 0.92"
+			},
+			"showclock" : 
+			{
+				"index" : 15,
+				"order" : 115,
+				"text" : "ui_show_clock",
+				"type" : "bool",
+				"value" : true
+			},
+			"showmedia" : 
+			{
+				"index" : 18,
+				"order" : 118,
+				"text" : "ui_show_media",
+				"type" : "bool",
+				"value" : true
+			},
+			"syncmediacolor" : 
+			{
+				"condition" : "showmedia.value == true",
+				"index" : 19,
+				"order" : 119,
+				"text" : "ui_sync_media_color",
+				"type" : "bool",
+				"value" : true
+			},
+			"themepreset" : 
+			{
+				"index" : 0,
+				"options" : 
+				[
+					{
+						"label" : "ui_theme_solaris",
+						"value" : "solaris"
+					},
+					{
+						"label" : "ui_theme_aether",
+						"value" : "aether"
+					},
+					{
+						"label" : "ui_theme_crimson",
+						"value" : "crimson"
+					},
+					{
+						"label" : "ui_theme_jade",
+						"value" : "jade"
+					},
+					{
+						"label" : "ui_theme_custom",
+						"value" : "custom"
+					}
+				],
+				"order" : 100,
+				"text" : "ui_theme_preset",
+				"type" : "combo",
+				"value" : "solaris"
+			},
+			"visualizerstyle" : 
+			{
+				"condition" : "audioreactive.value == true",
+				"index" : 13,
+				"options" : 
+				[
+					{
+						"label" : "ui_vis_equatorial",
+						"value" : "equatorial"
+					},
+					{
+						"label" : "ui_vis_horizon",
+						"value" : "horizon"
+					},
+					{
+						"label" : "ui_vis_minimal",
+						"value" : "minimal"
+					}
+				],
+				"order" : 113,
+				"text" : "ui_visualizer_style",
+				"type" : "combo",
+				"value" : "equatorial"
+			}
+		},
+		"supportsaudioprocessing" : true
+	},
+	"preview" : "preview.jpg",
+	"ratingsex" : "none",
+	"ratingviolence" : "none",
+	"tags" : [ "Sci-Fi" ],
+	"title" : "CHRONOLITH — Astrarium",
+	"type" : "Web",
+	"version" : 3,
+	"visibility" : "public",
+	"workshopid" : "3846846049",
+	"workshopurl" : "steam://url/CommunityFilePage/3846846049"
+}

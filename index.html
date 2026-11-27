@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="An orbital atlas of an invisible star. A real-time event horizon rendered in WebGL2.">
+  <title>CHRONOLITH — Astrarium</title>
+  <link rel="icon" href="assets/sigil.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="booting">
+  <div id="custom-backdrop" aria-hidden="true"></div>
+  <div id="celestial-plate" aria-hidden="true"></div>
+  <canvas id="gl-canvas" aria-hidden="true"></canvas>
+  <canvas id="hud-canvas" aria-hidden="true"></canvas>
+  <canvas id="rgb-led-canvas" width="100" height="20" hidden></canvas>
+  <div class="perimeter" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b></div>
+
+  <main id="astro-hud" aria-label="Observatory imprint and clock">
+    <header class="imprint">
+      <div class="imprint-index">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><circle cx="14" cy="14" r="8.3" stroke="currentColor" stroke-width=".85"/><ellipse cx="14" cy="14" rx="13" ry="4.3" transform="rotate(-33 14 14)" stroke="currentColor" stroke-width=".85"/><path d="M14 11.9 16.1 14 14 16.1 11.9 14Z" fill="currentColor"/></svg>
+        <span>ASTRARIUM <span class="inline-rule"></span> PLATE 01</span>
+      </div>
+      <h1 id="motto-label">Chronolith</h1>
+      <p class="imprint-caption">EVENT HORIZON OBSERVATORY</p>
+    </header>
+
+    <section class="chronometer" aria-label="Local time">
+      <div class="time-kicker microtext"><span class="clock-line"></span><span>LOCAL TIME</span><span id="clock-zone"></span></div>
+      <div class="time-face"><time id="clock-hm" datetime="00:00">00:00</time><span class="clock-minor"><span id="clock-ampm"></span><span id="clock-sec">00</span></span></div>
+      <div id="clock-date" class="microtext"></div>
+    </section>
+
+    <section class="ledger" aria-label="Astronomical readings">
+      <div class="ledger-heading microtext"><span class="hollow-mark"></span><span>SIDEREAL LOG</span></div>
+      <dl class="ledger-grid microtext">
+        <dt>JD</dt><dd id="tele-jd">—</dd>
+        <dt>GMST</dt><dd id="tele-gmst">—</dd>
+        <dt>SOL λ</dt><dd id="tele-sol">—</dd>
+      </dl>
+    </section>
+
+    <section class="lunation" aria-label="Estimated lunar phase">
+      <svg id="lunar-svg" viewBox="0 0 32 32" aria-hidden="true">
+        <circle cx="16" cy="16" r="15.25" class="lunar-outline" />
+        <path d="M16 0v3M16 29v3M0 16h3M29 16h3" class="lunar-outline"/>
+        <circle cx="16" cy="16" r="10" class="lunar-dark" />
+        <path id="lunar-lit-path" d="" fill="currentColor" />
+      </svg>
+      <div><div class="lunar-kicker microtext">LUNATION <span id="lunar-illum">—</span></div><p id="lunar-label" class="microtext">—</p></div>
+    </section>
+  </main>
+
+  <aside id="media-card" class="hidden" aria-label="Now playing" aria-hidden="true">
+    <div class="album-frame">
+      <img id="media-thumbnail" alt="">
+      <svg id="album-fallback" viewBox="0 0 52 52" fill="none" aria-hidden="true"><circle cx="26" cy="26" r="12"/><circle cx="26" cy="26" r="16"/><ellipse cx="26" cy="26" rx="22" ry="6.5" transform="rotate(-28 26 26)"/><circle cx="26" cy="26" r="2.2" fill="currentColor"/></svg>
+    </div>
+    <div class="media-meta">
+      <div class="media-status-row microtext"><span id="media-badge">NOW PLAYING</span><span id="media-time"></span></div>
+      <div id="media-title"></div>
+      <div id="media-artist"></div>
+      <div id="media-progress" class="media-progress-track" hidden><div id="media-progress-bar"></div></div>
+    </div>
+  </aside>
+
+  <div id="preview-ui" hidden>
+    <nav id="director-dock" aria-label="Interactive preview">
+      <div class="palette-block" aria-label="Palettes">
+        <span id="palette-name" class="microtext">Solaris</span>
+        <button class="swatch" type="button" style="--sample:#eeb359;--ink:#28445f" data-theme-btn="solaris" aria-label="Solaris" title="日曜 · Solaris" aria-pressed="true"></button>
+        <button class="swatch" type="button" style="--sample:#7ce8ef;--ink:#5c3a93" data-theme-btn="aether" aria-label="Aether" title="以太 · Aether" aria-pressed="false"></button>
+        <button class="swatch" type="button" style="--sample:#ef685a;--ink:#8b3826" data-theme-btn="crimson" aria-label="Crimson" title="绯红 · Crimson" aria-pressed="false"></button>
+        <button class="swatch" type="button" style="--sample:#81ccaa;--ink:#2f667d" data-theme-btn="jade" aria-label="Jade" title="玄玉 · Jade" aria-pressed="false"></button>
+      </div>
+      <div class="dock-rule" aria-hidden="true"></div>
+      <button class="dock-button" type="button" id="btn-demo-synth" title="试听生成式配乐 / Play the procedural score" aria-pressed="false" aria-label="试听配乐 / Play score">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2 9v2m4-5v8m4-11v14m4-12v10m4-7v4"/></svg><span class="dock-caption">试听配乐</span>
+      </button>
+      <button class="dock-button" type="button" id="btn-inspector" title="参数 / Controls" aria-label="参数 / Controls" aria-expanded="false" aria-controls="inspector-panel">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 4h14M3 10h14M3 16h14"/><path d="M7 2v4m6 2v4m-7 2v4" class="knobs"/></svg><span class="dock-caption">参数</span>
+      </button>
+      <button class="dock-button" type="button" id="btn-zen" title="纯画面模式 / Cinema (Esc to return)" aria-label="纯画面模式 / Cinema">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 3H3v5m9-5h5v5M3 12v5h5m9-5v5h-5"/></svg><span class="dock-caption">纯画面</span>
+      </button>
+    </nav>
+    <button id="zen-restore-btn" class="microtext" type="button" hidden title="恢复界面 / Restore interface">ESC <span>·</span> 返回</button>
+    <p id="preview-message" role="status" hidden></p>
+
+    <aside id="inspector-panel" lang="zh-Hans" aria-label="观测台参数" hidden>
+      <header class="setting-header">
+        <div><p class="microtext">ASTRARIUM / CONTROL ROOM</p><h2>观测台参数</h2></div>
+        <button id="insp-close" aria-label="关闭参数" type="button">×</button>
+      </header>
+      <form id="inspector-form" autocomplete="off">
+        <section class="setting-group">
+          <h3><span>01</span> 色彩与光学</h3>
+          <label class="setting-row">色彩预设<select data-prop="themepreset"><option value="solaris">Solaris · 日曜</option><option value="aether">Aether · 以太</option><option value="crimson">Crimson · 绯红</option><option value="jade">Jade · 玄玉</option><option value="custom">自定义双色</option></select></label>
+          <div class="color-pair" data-when="custom" hidden><label>吸积盘 <input type="color" data-prop="primarycolor" value="#f2ad47"></label><label>深空 <input type="color" data-prop="secondarycolor" value="#388feb"></label></div>
+          <label class="setting-slider" data-when="gpu"><span>引力弯折 <output></output></span><input type="range" data-prop="lensing" min="0" max="2" step="0.05"></label>
+          <label class="setting-slider" data-when="gpu"><span>镜头辉光 <output></output></span><input type="range" data-prop="bloomstrength" min="0" max="2.5" step="0.05"></label>
+          <label class="setting-slider" data-when="gpu"><span>深空云气 <output></output></span><input type="range" data-prop="nebuladensity" min="0" max="2" step="0.05"></label>
+          <label class="setting-slider" data-when="gpu"><span>轨道星尘 <output></output></span><input type="range" data-prop="particledensity" min="0" max="1.5" step="0.05"></label>
+          <label class="setting-slider"><span>轨道速度 <output></output></span><input type="range" data-prop="orbitspeed" min="0" max="3" step="0.05"></label>
+          <label class="setting-slider"><span>指针视差 <output></output></span><input type="range" data-prop="cameraparallax" min="0" max="2" step="0.05"></label>
+          <div class="file-controls"><label class="setting-row file-label">选取本机背景<input id="insp-backdrop" type="file" accept="image/*"></label><button id="btn-clear-backdrop" type="button" hidden>移除</button></div>
+        </section>
+        <section class="setting-group">
+          <h3><span>02</span> 观测界面</h3>
+          <label class="setting-row">浑仪、碑体与刻度<input type="checkbox" data-prop="instrument"></label>
+          <label class="setting-row">时钟与星历<input type="checkbox" data-prop="showclock"></label>
+          <label class="setting-row" data-when="clock">24 小时制<input type="checkbox" data-prop="clock24h"></label>
+          <label class="setting-row" data-when="clock">题铭<input type="text" data-prop="custommotto" maxlength="42" spellcheck="false"></label>
+          <label class="setting-row">播放信息卡片<input type="checkbox" data-prop="showmedia"></label>
+          <label class="setting-slider" data-when="media"><span>播放卡片缩放 <output>100%</output></span><input type="range" data-prop="mediascale" min="75" max="175" step="1" value="100"></label>
+          <label class="setting-row" data-when="media">封面为场景配色<input type="checkbox" data-prop="syncmediacolor"></label>
+        </section>
+        <section class="setting-group">
+          <h3><span>03</span> 声音与频谱</h3>
+          <label class="setting-row">音频响应<input type="checkbox" data-prop="audioreactive"></label>
+          <label class="setting-row" data-when="audio">频谱形态<select data-prop="visualizerstyle"><option value="equatorial">赤道弧</option><option value="horizon">地平线</option><option value="minimal">无频谱线</option></select></label>
+          <label class="setting-slider" data-when="audio"><span>响应灵敏度 <output></output></span><input data-prop="audiosensitivity" type="range" min="0.1" max="3" step="0.05"></label>
+          <button type="button" id="btn-demo-mic" class="small-button" aria-pressed="false">启用本机麦克风</button>
+          <p class="setting-note">麦克风需手动授权，只在本地计算频谱，不回放、不上传。</p>
+        </section>
+        <section class="setting-group">
+          <h3><span>04</span> 渲染与帧率</h3>
+          <label class="setting-row">质量模式<select data-prop="qualitymode"><option value="auto">自适应</option><option value="fixed">手动分辨率</option><option value="eco">低功耗</option><option value="plate">兼容底片</option></select></label>
+          <label class="setting-slider" data-when="fixed"><span>内部渲染比例 <output></output></span><input data-prop="renderscale" type="range" min="0.35" max="1.25" step="0.05"></label>
+          <label class="setting-row">预览帧率上限<select id="insp-fps"><option value="30">30 FPS</option><option value="60">60 FPS</option><option value="0">不限</option><option value="15">15 FPS</option></select></label>
+          <div class="setting-note microtext" id="tele-fps">INITIALIZING</div>
+          <div class="setting-actions"><button id="btn-fullscreen" class="small-button" type="button">浏览器全屏</button><button id="btn-reset" class="small-button" type="button">恢复默认</button></div>
+        </section>
+      </form>
+    </aside>
+  </div>
+
+  <script src="js/field-data.js"></script>
+  <script src="js/renderer.js"></script>
+  <script src="js/astrolabe.js"></script>
+  <script src="js/audio-synth.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
